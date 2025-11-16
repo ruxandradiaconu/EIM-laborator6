@@ -14,14 +14,14 @@ import java.util.concurrent.Executors
 
 class ClientAsyncTask(private val serverMessageTextView: TextView) {
 
-    // TODO exercise 6b
+    // TODO
     // - declare an ExecutorService field named executorService
     private var executorService: ExecutorService? = null
     // - declare a Handler field named mainHandler
     private var mainHandler: Handler? = null
 
     init {
-        // TODO exercise 6b
+        // TODO
         // - initialize executorService with Executors.newSingleThreadExecutor()
         // executorService = ...
         // - initialize mainHandler with new Handler(Looper.getMainLooper())
@@ -29,12 +29,12 @@ class ClientAsyncTask(private val serverMessageTextView: TextView) {
     }
 
     fun execute(serverAddress: String, serverPort: String) {
-        // TODO exercise 6b
+        // TODO
         // - clear the content of serverMessageTextView on the UI thread
         //   using mainHandler?.post() with a lambda that calls setText("")
         // Example: mainHandler?.post { serverMessageTextView.setText("") }
 
-        // TODO exercise 6b
+        // TODO 
         // - execute the network operation on a background thread using executorService?.execute()
         //   Inside the lambda:
         //   - declare a Socket variable initialized to null
