@@ -17,15 +17,13 @@ import ro.pub.cs.systems.eim.lab06.clientservercommunication.general.Utilities;
 public class ClientAsyncTask {
 
     private final TextView serverMessageTextView;
-    // TODO exercise 6b
-    // - declare an ExecutorService field named executorService
     private ExecutorService executorService;
     // - declare a Handler field named mainHandler
     private Handler mainHandler;
 
     public ClientAsyncTask(TextView serverMessageTextView) {
         this.serverMessageTextView = serverMessageTextView;
-        // TODO exercise 6b
+        // TODO
         // - initialize executorService with Executors.newSingleThreadExecutor()
         // executorService = ...
         // - initialize mainHandler with new Handler(Looper.getMainLooper())
@@ -33,12 +31,12 @@ public class ClientAsyncTask {
     }
 
     public void execute(String serverAddress, String serverPort) {
-        // TODO exercise 6b
+        // TODO
         // - clear the content of serverMessageTextView on the UI thread
         //   using mainHandler.post() with a lambda that calls setText("")
         // Example: mainHandler.post(() -> serverMessageTextView.setText(""));
 
-        // TODO exercise 6b
+        // TODO
         // - execute the network operation on a background thread using executorService.execute()
         //   Inside the lambda:
         //   - declare a Socket variable initialized to null

@@ -23,7 +23,7 @@ public class CommunicationThread extends Thread {
         try {
             Log.v(Constants.TAG, "Connection opened with " + socket.getInetAddress() + ":" + socket.getLocalPort());
 
-            // TODO exercise 6a
+            // TODO
             // - get the PrintWriter object in order to write on the socket (use Utilities.getWriter())
             // - print a line containing the text in the serverTextEditText edit text
 
