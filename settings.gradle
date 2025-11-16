@@ -11,7 +11,7 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id("org.jetbrains.kotlin.plugin.compose") version "2.2.0"
+        id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
     }
 }
 
@@ -27,18 +27,12 @@ rootProject.name = "Laborator06"
 
 // Java Solutions
 include(":javaSolutionClientServerCommunication")
-include(":javaSolutionFTPServerWelcomeMessage")
-include(":javaSolutionSingleThreadedServer")
 
 // Kotlin Solutions
 include(":kotlinSolutionClientServerCommunication")
-include(":kotlinSolutionFTPServerWelcomeMessage")
-include(":kotlinSolutionSingleThreadedServer")
 
 // Java Skeletons (Lab Tasks)
 include(":javaSkelClientServerCommunication")
-include(":javaSkelFTPServerWelcomeMessage")
-include(":javaSkelSingleThreadedServer")
 
 // Kotlin Skeletons (Lab Tasks)
 include(":kotlinSkelClientServerCommunication")
