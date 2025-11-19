@@ -28,6 +28,8 @@ public class ClientAsyncTask {
         // executorService = ...
         // - initialize mainHandler with new Handler(Looper.getMainLooper())
         // mainHandler = ...
+        this.executorService = Executors.newSingleThreadExecutor();
+        this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
     public void execute(String serverAddress, String serverPort) {
@@ -35,6 +37,8 @@ public class ClientAsyncTask {
         // - clear the content of serverMessageTextView on the UI thread
         //   using mainHandler.post() with a lambda that calls setText("")
         // Example: mainHandler.post(() -> serverMessageTextView.setText(""));
+        this.serverMessageTextView.setText("");
+
 
         // TODO
         // - execute the network operation on a background thread using executorService.execute()
@@ -65,5 +69,29 @@ public class ClientAsyncTask {
         //         // TODO: close socket
         //     }
         // });
+        executorService.execute(() -> {
+            Socket socket = null;
+            try {
+                int port = Integer.parseInt(serverPort);
+                socket = new Socket(serverAddress, port);
+                Log.v(Constants.TAG, "Connection opened");
+                BufferedReader bufferedReader = Utilities.getReader(socket);
+                while (bufferedReader.readLine() != null) {
+                    final String line = bufferedReader.readLine();
+                    mainHandler.post(() -> serverMessageTextView.append(line + "\n"));
+                }
+            } catch (IOException ioException) {
+                Log.e(Constants.TAG, ioException.getMessage());
+            } finally {
+                try {
+                    if (socket != null) {
+                        socket.close();
+                    }
+                    Log.v(Constants.TAG, "Connection closed");
+                } catch (IOException ioException) {
+                    Log.e(Constants.TAG, ioException.getMessage());
+                }
+            }
+        });
     }
 }
